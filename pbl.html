@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TUA — Earthquake Protective Chair (Research Showcase)</title>
+
+<!-- Calibri-ish webfont fallback -->
+<link href="https://fonts.cdnfonts.com/css/calibri" rel="stylesheet">
+
+<style>
+  :root{
+    --tua-green: #006633;
+    --tua-dark: #004d26;
+    --accent:#8b0000;
+    --muted:#666;
+    --bg:#f6f7f8;
+    --card:#ffffff;
+    --max-width:1200px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Calibri', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:var(--bg);
+    color:#111;
+    line-height:2.0; /* DOUBLE SPACING */
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Top bar */
+.topbar{
+  background: var(--tua-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 10px 22px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  justify-content: flex-start; /* keep logo on left */
+  position: relative; /* needed for absolute nav positioning */
+}
+
+
+  .logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:white;
+  }
+  .logo img{height:56px; width:auto; border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,0.25)}
+  .topbar .brand {font-weight:700; font-size:18px;}
+.topbar nav{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+  .topbar nav a{color:white; text-decoration:none; padding:8px 12px; border-radius:6px; font-weight:700}
+  .topbar nav a:hover{background:rgba(0,0,0,0.12)}
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.2)),
+url('STUDENTS%20UNDER%20CHAIR.png') center/cover no-repeat;
+    color:white;
+    padding:72px 20px;
+    text-align:left;
+  }
+  .wrap {max-width:var(--max-width); margin:0 auto; padding:0 20px;}
+  .hero .inner{display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .hero h1{margin:0; font-size:40px; letter-spacing:1px}
+  .hero p{margin:12px 0 0; font-size:18px; opacity:0.95}
+  .hero .cta{margin-top:18px; display:inline-block; background:var(--tua-dark); color:white; padding:12px 16px; border-radius:8px; text-decoration:none; font-weight:700}
+
+  /* Main panels */
+  main{margin-top:-36px;}
+  section.panel{
+    background:var(--card);
+    margin:28px auto;
+    padding:28px;
+    max-width:var(--max-width);
+    border-radius:12px;
+    box-shadow:0 12px 32px rgba(0,0,0,0.06);
+  }
+  h2{color:var(--tua-green); margin-top:0; font-size:28px}
+  p{margin:12px 0; white-space:pre-wrap}
+
+  /* grid */
+  .grid{display:grid; gap:18px}
+  .grid.columns-3{grid-template-columns:repeat(3,1fr)}
+  .grid.columns-2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:900px){ .grid.columns-3{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .grid.columns-3, .grid.columns-2{grid-template-columns:1fr} }
+
+  /* product card */
+  .product-card{padding:14px; border-radius:10px; background:linear-gradient(180deg,#fff,#fbfbfb); box-shadow:0 8px 20px rgba(0,0,0,0.04); text-align:center}
+  .product-card img{width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+  .product-card h3{margin:6px 0 4px}
+
+  /* image placeholder */
+  .img-box{width:100%;height:320px;border-radius:10px;background:#efefef;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;color:#666;font-weight:700;margin:14px 0}
+
+  /* gallery */
+  .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px}
+  .gallery img{width:100%;height:100px;object-fit:cover;border-radius:8px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+
+  /* media block */
+  .media{display:block;margin:12px 0; max-width:100%; border-radius:8px; overflow:hidden; background:#000; color:#fff; padding:8px; text-align:center}
+
+  /* details block */
+  details{background:#fafafa;padding:12px;border-radius:8px;border:1px solid #eee;margin-top:12px}
+
+  /* contact form */
+  form.contact{display:grid; gap:12px}
+  input, textarea{padding:12px;border-radius:8px;border:1px solid #ddd;font-family:inherit}
+  button.primary{background:var(--tua-green);color:white;padding:12px 16px;border:0;border-radius:8px;cursor:pointer;font-weight:700}
+  button.ghost{background:transparent;border:1px solid var(--tua-green);color:var(--tua-green);padding:10px;border-radius:8px;cursor:pointer}
+
+  /* footer */
+  footer{background:#fff;padding:30px;border-top:6px solid var(--tua-green);text-align:center;color:#333;margin-top:30px}
+
+  /* small helpers */
+  .muted{color:var(--muted);font-size:14px}
+  .small{font-size:13px;color:#555}
+  a.inline{color:var(--tua-green);text-decoration:none}
+  a.inline:hover{text-decoration:underline}
+
+  /* fade-in reveal */
+  .reveal{opacity:0; transform:translateY(18px); transition:all .6s ease}
+  .reveal.show{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR with clickable logo (links to top/home) -->
+<div class="topbar" role="banner">
+  <a class="logo" href="#top" aria-label="Go to Home">
+    <!-- local uploaded logo file path (user-provided) -->
+    <img src="IMAGES/TUA L0GO.jpg" alt="TUA Logo">
+    <div class="brand">Trinity University of Asia</div>
+  </a>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="#overview">Overview</a>
+    <a href="#aircraft">Rescue Aircraft</a>
+    <a href="#prototype">Prototype</a>
+    <a href="#scenario">Scenario</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<header id="top" class="hero" role="banner" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-inner" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+      <div>
+        <h1 id="hero-title">Earthquake-Resistant Protective Chair — Student Prototype</h1>
+        <p>Innovative, foldable, and low-cost safety solution for students. Built from recycled materials and designed for the "duck, cover, hold" response.</p>
+        <p style="margin-top:12px">
+          <a class="cta" href="#prototype" style="background:var(--tua-dark); color:#fff; padding:12px 16px; border-radius:8px; text-decoration:none">View Prototype</a>
+          <a href="#contact" class="cta" style="background:transparent;color:white;border:2px solid #fff;margin-left:8px;padding:10px 14px;border-radius:8px;text-decoration:none">Support/Contact</a>
+        </p>
+      </div>
+
+      <div style="min-width:280px;max-width:360px;">
+        <div style="background:#fff;padding:10px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.12);">
+          <img src="IMAGES/CHAIR.jpg" alt="" style="width:100%;height:200px;object-fit:cover;border-radius:8px;background:#efefef" id="hero-chair">
+          <div style="padding:10px 6px">
+            <div style="font-weight:700">Earthquake Resistant Chair</div>
+            <div class="small muted">Foldable protection • Recycled materials • Student-made prototype</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Overview -->
+  <section id="overview" class="panel reveal">
+    <h2>Overview</h2>
+
+    <!-- EXACT TEXT FROM USER (no edits) -->
+    <p>“We learn geology the morning after the earthquake.” Ralph Waldo Emerson quotes. The Philippines is an archepelagic country where it is mainly composed of Island Arcs. Its location lies in the Pacific Ring of Fire, meaning that it is prone to earthquakes. In the year 2025, there were 4 earthquakes recorded with the 6.9 magnitude in Cebu being one of the deadliest recorded earthquakes, having 1,271 Injured and around P16.2Billion worth of damage.</p>
+
+    <p>One earthquake can cause this much damage, and over the years preventive measures were barely strengthened and initiated. Articles state of several accidents all around the country such as; seismically weak homes, schools and communities. “School buildings frequently collapse or are heavily damaged during earthquakes, ten thousands of children lost their lives when their schools collapsed,” due to hazardous falling objects, inadequate infrastructures, and by a general lack of preparedness.
+    (Janise Rodgers, Ph.D, P.E.)</p>
+
+    <p>(Credits to Earthquake Engineering Research Institute)</p>
+
+    <img src="IMAGES/reseasechhhhh.png" class="hero-img" alt="Earthquake Overview Image">
+  </section>
+
+  <!-- Research -->
+  <section id="research" class="panel reveal">
+    <h2>Research</h2>
+
+    <p>Research shows that schools are prone to earthquakes due to their equipment and inadequate infrastructures, it's also not supported by professionals making the materials unsafe, unchecked and sparse usage, it also lacks maintenance and care. And corruption in inspection mechanisms is living proof that schools are not valued in safety. Knowing that it is made up of poor quality engineered materials, by unprofessional local labourers does not guarantee security to hundreds of citizens under one institution.</p>
+
+    <details>
+      <summary><strong>Key findings</strong></summary>
+      <ul>
+        <li>Poor construction quality</li>
+        <li>Insufficient maintenance</li>
+        <li>Limited disaster preparedness drills</li>
+        <li>Corruption in inspection processes</li>
+      </ul>
+    </details>
+
+<img src="IMAGES/school damage.jpg" class="hero-img" alt="School Damage image">
+  </section>
+
+ <section id="aircraft" class="panel reveal">
+    <h2>Rescue Aircraft Model (KYU HIKOUKI 67 救 飛行機 六十七)</h2>
+
+    <p>The KYU HIKOUKI 67 救 飛行機 六十七, is a rescue aircraft with each part having their own characteristics with the following function/s:</p>
+
+    <h3>DESIGN</h3>
+    <p>
+        The design is inspired by SAR aircraft Airbus H225. The plane is designed for longevity and safety, 
+        it has swept back wings for lesser drag and higher speed of flying. Attached to the wings are the 
+        free turbine-turboprop engine (which according to research is the best kind of engines used in SAR). 
+        Inside the cockpit fits both the Pilot and Co-Pilot, while the passengers occupy the fuselage/aircraft cabin, 
+        providing immediate aid to survivors in crisis, both human and nature made.
+    </p>
+
+    <img src="IMAGES/PLANE.png" class="hero-img" alt="blueprint of aircraft">
+<img src="IMAGES/COCKPIT.jpeg" class="hero-img" alt="blueprint of aircraft">
+
+    <h3>CAPACITY</h3>
+    <p>
+        The seating capacity is 16 passengers, including the Pilot and the Co-Pilot in the front, 6 SAR Operators, 
+        and its rescued passengers. It is designed for long travelling, for distant search and rescue operations 
+        in urban, rural and remote areas.
+
+        The cluster 1 made an earthquake proof chair, the given measurements had a length of (22m), a width of (25m) and a height of (6m). With the given measurements, find the value of the velocity of the chair.
+
+L = 22m
+W=25m
+H= 6m
+
+V(LxWxH) = LxWxH
+= 
+V(22x25x6) = (22x25x26)
+= 3300 cubic meters
+
+
+    </p>
+
+
+<h3>GENERALIZATION</h3>
+    <p>
+        The aircraft is designed for search and rescue operations, it has speed and versatility. 
+        Its common goal is to provide immediate aid and assistance.
+    </p>
+
+    <h3>MATERIAL</h3>
+    <p>
+        Aluminum alloy is used for the base of the plane, it’s lightweight beneficiary for the plane to achieve more lift 
+        and lessen consumption of energy, while steel is used for the heavy duty components such as its landing gears and engines. 
+        (According to research this is the common structure of a plane, it ensures durability 
+        and ability to withstand long distances by placing the materials in places that are appropriate to share with each other, 
+        being sturdy and efficient at the same time.)
+    </p>
+
+    <h3>GENERALIZATION</h3>
+    <p>
+        The aircraft is designed for search and rescue operations, it has speed and versatility. 
+        Its common goal is to provide immediate aid and assistance.
+
+    </p>
+</section>
+
+  <!-- Prototype -->
+  <section id="prototype" class="panel reveal">
+    <h2>Earthquake Resistant Chair Prototype</h2>
+
+    <div class="grid columns-2">
+      <div>
+        <img src="IMAGES/CHAIR LUNA.jpg" class="hero-img" alt="" style="width:100%;height:400px;object-fit:cover;border-radius:8px;background:#efefef" id="hero-chair">
+
+      </div>
+
+      <div>
+        <p>In addition, we will be making a tangible product, an earthquake resistant chair prototype by using our proposed Rescue Aircraft, Kyu Hikouki 67 (救 飛行機 六十七). The goal of the project is to commence sustainability and care for the economy. It is made up from reusable resources, such as existing wooden chairs with steel components as accessories.</p>
+
+        <p>The PROFESSIONAL OBJECTIVE design of the armchair will have a foldable 2 layered reusable airplane scraps lying on top of the wooden base, secured by a hinge making the material foldable and extendable anytime, the goal is to perform the duck cover and hold position easily where your body can be fully protected and, at the same time is also multi-functional for other activities other than safety. Below the chair you will find a hammock-like net where a reserved hard hat is settled. Our prototype aims to encourage safety and care for the economy. Instead of trying to mass produce something new, throwing the items away to waste on our raw materials, why not upgrade something that we already have?</p>
+
+        <p>Our product is not mass produced, it  does NOT literally have airplane parts it only uses cheaper alternatives, nor it is ACTUALLY EARTHQUAKE PROOF. It does NOT intend to replace PROFESSIONAL protective equipment, it is only a PROTOTYPE, as it is created by student pioneers (Due to financial instability and unqualified skills to make a professional object), it serves as a backbone to future researchers and inventors to refine and level up in the future.</p>
+
+        <table style="width:100%;border-collapse:collapse;margin-top:12px">
+          <tr style="background:#f7f7f7"><th style="padding:10px;border:1px solid #eee">Feature</th><th style="padding:10px;border:1px solid #eee">Description</th></tr>
+          <tr><td style="padding:10px;border:1px solid #eee">Material</td><td style="padding:10px;border:1px solid #eee">Recycled wood + metal fittings + fabric net</td></tr>
+          <tr><td style="padding:10px;border:1px solid #eee">Function</td><td style="padding:10px;border:1px solid #eee">Foldable cover for 'duck, cover, hold' + storage for hard hat</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Scenario -->
+  <section id="scenario" class="panel reveal">
+    <h2>Scenario</h2>
+
+    <p>From 4 to 18 years old we are introduced to student life, that's about a 14-year calendar of our life GOING to school, We spend about 17,640 Hours, 5,114 Days, roughly 2 years (Based on calculation if you put up all the hours you spent its 2 years SITTING in school nonstop). Every year an earthquake drill is commenced, and what is the first thing we are taught when it occurs? To drop, cover and hold on, hold on to what? To the closest thing to you, and what is the closest thing to you that is your own? Your chair.</p>
+
+    <p>In the scenario of the calamity or drill, by using our product, the student can easily get under the chair like what we do in normal drills, next they will flip the extendable part in order to cover their body, it may not fully conceal due to different varieties of body parts and weight, however rest assured the head will be protected. After that the student may use the hard hat when they start to evacuate. Another scenario is that the product is multi-functional.</p>
+
+    <p>By doing this, we can ensure guaranteed safety and trust into our protective equipment; even if it’s only our arm chair. Our product may not be the final invention, but the idea is already made, who will initiate it if we don’t? As young as we are today, we should be encouraged to take small steps for the better of our community, we should not solely leave it to the adults instead, be one with them.</p>
+
+  </section>
+
+  <!-- Calling Action -->
+  <section id="action" class="panel reveal">
+    <h2>Calling Action</h2>
+
+    <p>Each year we get 1 HOUR in just 1 DAY in our 14 year calendar to commence an earthquake drill, out of 17,640 hours we only spend all 14 hours compiled to do the drill. An hour is a little time out of 365 days, as much as we try to make that day important it will be forgotten all over again, why? Because it is something that we do not do often, and even if we do, we never know how our body and mind will react to the actual scenario.</p>
+
+    <p>Do we expect our chair to be actually remodelled by professionals? We can only hope. In our community, every individual and organization has their own limits and capacity, and for students to make a potential product is nearly as impossible without the adults. First, it is costly, it requires professionality and experience especially that we are talking about safety, and talking about safety means that you cannot do something that is unreliable from uncertain sources.</p>
+
+    <p>Rebuilding buildings and infrastructures is not easy, it is costly and in the case of our country, to the majority may sound untrustable due to certain issues, and this product may not be permanent but it is provisional, it may not fully defend you or withstand enormous debris, but we will not stay inside our classrooms the whole time right? Its priority is TEMPORARY SAFETY for the time being inside our classrooms, it is the adult’s call to action what will happen next, and that is leading evacuation.</p>
+
+    <p>Hope may sound undetermined, but that is one of the factors of inventing uncertainty, but one thing about uncertainty is that it always has results, the outcome may not be the same, but progress is what matters, and when there’s progress there is an inspiration behind it. So we call to make this project seen, heard, refined and acknowledged by the wise, as a stepping stone to voice out the voiceless, of the citizens buried down by the wrong who falsely promises the safety of our children.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="panel reveal" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact & Support</h2>
+    <p>If you want to support, refine, or test this prototype, please reach out.</p>
+
+    <form class="contact" onsubmit="event.preventDefault(); alert('Demo: message sent');">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email" required>
+      <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button type="submit" class="primary">Send Message</button>
+        <button type="button" class="ghost" onclick="downloadBrief()">Download Brief</button>
+      </div>
+    </form>
+  </section>
+
+<!-- Sources -->
+  <section id="sources" class="panel reveal">
+  <h2>Sources</h2>
+
+  <p><a href="https://en.wikipedia.org/wiki/List_of_earthquakes_in_the_Philippines" target="_blank">https://en.wikipedia.org/wiki/List_of_earthquakes_in_the_Philippines</a></p>
+
+  <p><a href="https://newsinfo.inquirer.net/2120485/phivolcs-expert-most-ph-homes-substandard-not-ready-for-quakes" target="_blank">https://newsinfo.inquirer.net/2120485/phivolcs-expert-most-ph-homes-substandard-not-ready-for-quakes</a></p>
+
+  <p><a href="https://www.philstar.com/nation/2025/11/07/2485364/416-bulacan-classrooms-structurally-unsafe" target="_blank">https://www.philstar.com/nation/2025/11/07/2485364/416-bulacan-classrooms-structurally-unsafe</a></p>
+
+  <p><a href="https://rpnradio.com/bacolod-4-bacolod-classrooms-declared-unsafe-after-quake/" target="_blank">https://rpnradio.com/bacolod-4-bacolod-classrooms-declared-unsafe-after-quake/</a></p>
+
+  <p><a href="https://www.eeri.org/images/sesi/RodgersGeoHazardsIntl_SchoolVulnerabilityReport_ForEERIOct2012.pdf" target="_blank">https://www.eeri.org/images/sesi/RodgersGeoHazardsIntl_SchoolVulnerabilityReport_ForEERIOct2012.pdf</a></p>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>Trinity University of Asia</strong><br>
+        Earthquake Protective Chair Project — Cluster 1 PBL
+      </div>
+      <div class="small muted">© 2025 Trinity University of Asia</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox modal for gallery -->
+<div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;z-index:2000">
+  <img src="" alt="" id="lightbox-img" style="max-width:95%;max-height:90%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+</div>
+
+<script>
+  // reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const show = ()=> reveals.forEach(r=>{
+    const rect = r.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100) r.classList.add('show');
+  });
+  window.addEventListener('scroll', show);
+  window.addEventListener('load', show);
+
+  // nav smooth highlight (basic)
+  document.querySelectorAll('.topbar nav a, .topbar .logo, nav a').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      // topbar links default handled by href
+    });
+  });
+
+  // gallery lightbox
+  function openLightbox(img){
+    const lb = document.getElementById('lightbox');
+    const lbimg = document.getElementById('lightbox-img');
+    lbimg.src = img.src || '';
+    lb.style.display = 'flex';
+  }
+  document.getElementById('lightbox')?.addEventListener('click', ()=> document.getElementById('lightbox').style.display='none');
+
+  // download brief
+  function downloadBrief(){
+    const text = document.querySelector('#prototype').innerText;
+    const blob = new Blob([text], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'ProtectiveChair-Brief.txt'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // enable clicking the logo to scroll to top (works because href="#top")
+  // no further JS needed for that.
+</script>
+
+</body>
+</html>
+
+
